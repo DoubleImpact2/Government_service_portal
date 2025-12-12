@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Form</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Portal/styles.css' %}">
+
+</head>
+<body class="p-4">
+
+    <h1 class="mb-4">Service Application Form</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn btn-success">Save</button>
+        <a class="btn btn-secondary" href="{% url 'application_list' %}">Cancel</a>
+    </form>
+
+</body>
+</html>

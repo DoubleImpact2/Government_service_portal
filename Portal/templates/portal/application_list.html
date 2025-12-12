@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applications</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Portal/styles.css' %}">
+
+</head>
+<body class="p-4">
+
+    <h1 class="mb-4">Government Service Applications</h1>
+
+    <a class="btn btn-primary mb-3" href="{% url 'application_create' %}">Apply For a Service</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td>{{ app.full_name }}</td>
+                <td>{{ app.get_service_type_display }}</td>
+                <td>{{ app.application_date|date:"d M Y" }}</td>
+
+                <td>
+                    <a class="btn btn-sm btn-info" href="{% url 'application_detail' app.id %}">View</a>
+                    <a class="btn btn-sm btn-warning" href="{% url 'application_update' app.id %}">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="{% url 'application_delete' app.id %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No applications submitted yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
